@@ -1,0 +1,20 @@
+[plugin]
+name = "dappier"
+version = "1.0.0"
+spec_version = 2.0
+description = "Enable fast, free real-time web search and access premium data from trusted media brands—news, financial markets, sports, entertainment, weather, and more. Build powerful AI agents with Dappier."
+execution.mode = "local"
+execution.script_path="src/dappier_mcp/server.py"
+[[plugin.config_schema]]
+name = "DAPPIER_API_KEY"
+type = "string"
+required = true
+secret = true
+description = "Your personal API key for accessing the Dappier service."
+
+[[plugin.config_schema]]
+name = "DAPPIER_REQUEST_TIMEOUT"
+type = "integer"
+required = false
+default = 60
+description = "Timeout in seconds for requests to the Dappier API."

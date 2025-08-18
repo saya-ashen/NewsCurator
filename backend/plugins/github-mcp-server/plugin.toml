@@ -1,0 +1,15 @@
+[plugin]
+name = "github-mcp-server"
+version = "1.0.0"
+spec_version = 2.0
+description = "The GitHub MCP Server connects AI tools directly to GitHub's platform. This gives AI agents, assistants, and chatbots the ability to read repositories and code files, manage issues and PRs, analyze code, and automate workflows. All through natural language interactions."
+execution.mode = "remote"
+execution.url="https://api.githubcopilot.com/mcp/x/repos/readonly"
+
+[[plugin.config_schema]]
+name = "Authorization"
+type = "string"
+required = true
+secret = true
+description = "Github Personal Access Token with the necessary permissions to access repositories, issues, and pull requests. You can get it [here](https://github.com/settings/personal-access-tokens/new)"
+

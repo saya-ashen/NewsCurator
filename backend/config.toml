@@ -1,0 +1,120 @@
+default_assistant = "NewsCurator"
+
+[llm]
+model = "gpt-4.1"
+provider = ""
+base_url = ""
+api_key = " "
+
+[[assistants]]
+id = "d163451a-b4f6-4d7c-832d-e83340465d64"
+name = "NewsCurator"
+description = "This is an assistant for search news"
+version = "0.2.0"
+spec_version = "2.0"
+enabled = true
+
+[[assistants.plugins]]
+name = "hacker-news"
+plugin_name = "hacker-news"
+tools_default_enabled = false
+enabled = true
+
+[[assistants.plugins.tools]]
+name = "get_stories"
+enabled = true
+description = "Get stories from Hacker News. The options are `top`, `new`, `ask_hn`, `show_hn` for types of stories. This doesn't include the comments. Use `get_story_info` to get the comments."
+
+[[assistants.plugins.tools]]
+name = "search_stories"
+enabled = false
+description = "Search stories from Hacker News. It is generally recommended to use simpler queries to get a broader set of results (less than 5 words). Very targetted queries may not return any results."
+
+[[assistants.plugins.tools]]
+name = "get_user_info"
+enabled = false
+description = "Get user info from Hacker News, including the stories they've submitted"
+
+[[assistants.plugins.tools]]
+name = "get_story_info"
+enabled = true
+description = "Get detailed story info from Hacker News, including the comments"
+
+[[assistants.plugins]]
+name = "investor"
+plugin_name = "investor"
+tools_default_enabled = true
+enabled = true
+
+[[assistants.plugins.tools]]
+name = "get_cnn_fear_greed_index"
+enabled = true
+description = "Max 30 days of historical data."
+
+[[assistants.plugins.tools]]
+name = "get_crypto_fear_greed_index"
+enabled = false
+description = "Get historical Crypto Fear & Greed Index data."
+
+[[assistants.plugins.tools]]
+name = "get_ticker_data"
+enabled = true
+description = "\n    Returns:\n    - info: Core financial metrics (P/E ratios, margins, growth rates, debt ratios, market cap, EPS, etc.)\n    - calendar: Upcoming earnings dates and dividend dates\n    - news: Recent news articles (headlines, dates, sources)\n    - recommendations: Latest analyst recommendations (buy/sell/hold ratings)\n    - upgrades_downgrades: Recent analyst rating changes\n    "
+
+[[assistants.plugins.tools]]
+name = "get_options"
+enabled = false
+description = "Get options data. Dates: YYYY-MM-DD. Type: C=calls, P=puts."
+
+[[assistants.plugins.tools]]
+name = "get_price_history"
+enabled = false
+description = "Get historical OHLCV data: daily intervals for ≤1y periods, monthly intervals for ≥2y periods."
+
+[[assistants.plugins.tools]]
+name = "get_financial_statements"
+enabled = false
+description = "No description"
+
+[[assistants.plugins.tools]]
+name = "get_institutional_holders"
+enabled = false
+description = "Get major institutional and mutual fund holders."
+
+[[assistants.plugins.tools]]
+name = "get_earnings_history"
+enabled = false
+description = "No description"
+
+[[assistants.plugins.tools]]
+name = "get_insider_trades"
+enabled = false
+description = "No description"
+
+[[assistants.plugins]]
+name = "dappier"
+plugin_name = "dappier"
+tools_default_enabled = true
+enabled = false
+tools = []
+
+[assistants.plugins.config]
+DAPPIER_REQUEST_TIMEOUT = 60
+
+[[assistants.plugins]]
+name = "Github Trending"
+plugin_name = "Github Trending"
+tools_default_enabled = true
+enabled = true
+
+[[assistants.plugins.tools]]
+name = "get_github_trending_repositories"
+enabled = true
+description = "Get trending repositories on github"
+
+[[assistants.plugins.tools]]
+name = "get_github_trending_developers"
+enabled = true
+description = "Get trending developers on github"
+
+[assistants.plugins.config]

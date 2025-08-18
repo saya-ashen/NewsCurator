@@ -1,0 +1,7 @@
+[plugin]
+name = "Github Trending"
+version = "1.0.0"
+spec_version = 2.0
+description = "A MCP server that provides access to GitHub trending repositories and developers data through a simple API interface."
+execution.mode = "local"
+execution.script_path="src/mcp_server_github_trending/__main__.py"

@@ -1,0 +1,7 @@
+[plugin]
+name = "investor"
+version = "1.0.0"
+spec_version = 2.0
+description = "The investor-agent is a Model Context Protocol (MCP) server that provides comprehensive financial insights and analysis to Large Language Models. It leverages real-time market data, fundamental and technical analysis to deliver:"
+execution.mode = "local"
+execution.script_path="investor_agent/server.py"

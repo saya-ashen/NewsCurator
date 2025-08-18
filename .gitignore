@@ -1,0 +1,5 @@
+backend/.langgraph_api
+build/NewsMaid
+dist
+.direnv
+.direnv/bin

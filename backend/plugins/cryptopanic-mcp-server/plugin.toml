@@ -1,0 +1,14 @@
+[plugin]
+name = "cryptopanic"
+version = "1.0.0"
+spec_version = 2.0
+description = "Provide the latest cryptocurrency news for AI agents."
+execution.mode = "local"
+execution.script_path="main.py"
+
+[[plugin.config_schema]]
+name = "CRYPTOPANIC_API_KEY"
+type = "string"
+required = true
+secret = true
+description = "CryptoPanic API key & API plan: get one [here](https://cryptopanic.com/developers/api/)"
