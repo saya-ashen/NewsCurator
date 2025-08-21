@@ -1,6 +1,6 @@
 "use client";
 
-import { Widget, TablePayload, MarkdownPayload } from "@/types";
+import { Widget  } from "@/types";
 import { MarkdownWidget } from './widgets/MarkdownWidget';
 import { TableWidget } from "./widgets/DataTableWidget";
 import { useMemo, useState } from "react";
@@ -54,7 +54,6 @@ export function MainContent({ widgets }: { widgets: Widget[] }) {
           return (
             <WidgetCard
               key={widget.id}
-              // 如果你想显示卡片标题，用下面这一行；若内部组件已有标题可删掉
               // title={widget.metadata?.title}
             >
               {content}
@@ -117,6 +116,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             showDevConsole={true}
             agent="sample_agent"
             threadId={activeThreadId}
+            publicLicenseKey="ck_pub_f6169da559c0e52c3c3af4905e9db3ec"
         >
             <ThreadContext.Provider value={initialThreadContextValue}>
                 <AppWithThreads>

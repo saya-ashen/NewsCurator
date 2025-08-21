@@ -58,5 +58,6 @@ default-groups = "all"
 [tool.uv.sources]
 dingent = { path = "../../Dingent", editable = true }
 
+
 [project.scripts]
 maid = "dingent.cli:app run"
